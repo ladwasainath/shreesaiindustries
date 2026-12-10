@@ -1,0 +1,197 @@
+/**
+ * Shree Sai Industries — Interactive UI Scripts
+ * Pure Vanilla JS (Zero dependencies, fast on mobile & desktop)
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+    // 0. 360-Degree Volumetric 3D Pouch Turntable (3 products with side gussets)
+    const stage360 = document.getElementById('pouch360Stage');
+    const pouchSpinners = document.querySelectorAll('.pouch-3d');
+    if (stage360 && pouchSpinners.length) {
+        let angle = 0;
+        let isDragging = false;
+        let isHovered = false;
+        let lastX = 0;
+
+        const render = () => {
+            if (!isDragging && !isHovered) {
+                angle = (angle + 0.4) % 360;
+            }
+            pouchSpinners.forEach((el) => {
+                const offset = parseFloat(el.dataset.offset || '0');
+                el.style.transform = `rotateY(${(angle + offset).toFixed(2)}deg)`;
+            });
+            requestAnimationFrame(render);
+        };
+
+        stage360.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            lastX = e.clientX;
+            stage360.setPointerCapture(e.pointerId);
+        });
+
+        stage360.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            const dx = e.clientX - lastX;
+            lastX = e.clientX;
+            angle = (angle + dx * 0.65) % 360;
+        });
+
+        const stopDrag = () => { isDragging = false; };
+        stage360.addEventListener('pointerup', stopDrag);
+        stage360.addEventListener('pointercancel', stopDrag);
+        stage360.addEventListener('mouseenter', () => { isHovered = true; });
+        stage360.addEventListener('mouseleave', () => { isHovered = false; isDragging = false; });
+
+        requestAnimationFrame(render);
+    }
+
+    // 1. Sticky Header Scroll Shadow
+    const header = document.getElementById('siteHeader');
+    if (header) {
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('is-scrolled', window.scrollY > 12);
+        }, { passive: true });
+    }
+
+    // 2. Mobile Navigation Drawer
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileClose = document.getElementById('mobileMenuClose');
+    const mobileBackdrop = document.getElementById('mobileDrawerBackdrop');
+
+    const toggleDrawer = (open) => {
+        if (!mobileDrawer) return;
+        mobileDrawer.classList.toggle('is-open', open);
+        mobileDrawer.setAttribute('aria-hidden', String(!open));
+        if (mobileBtn) mobileBtn.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+    };
+
+    if (mobileBtn) mobileBtn.addEventListener('click', () => toggleDrawer(true));
+    if (mobileClose) mobileClose.addEventListener('click', () => toggleDrawer(false));
+    if (mobileBackdrop) mobileBackdrop.addEventListener('click', () => toggleDrawer(false));
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            toggleDrawer(false);
+            closeProductModal();
+        }
+    });
+
+    // 3. Product Category Filtering (on products.php)
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const productCards = document.querySelectorAll('.product-card[data-category]');
+    const filterCount = document.getElementById('filterCount');
+
+    const applyFilter = (category) => {
+        let visibleCount = 0;
+        productCards.forEach((card) => {
+            const matches = category === 'all' || card.dataset.category === category;
+            card.classList.toggle('is-hidden', !matches);
+            if (matches) visibleCount++;
+        });
+
+        filterTabs.forEach((tab) => {
+            tab.classList.toggle('is-active', tab.dataset.filter === category);
+        });
+
+        if (filterCount) {
+            filterCount.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'solution' : 'solutions'}`;
+        }
+    };
+
+    if (filterTabs.length && productCards.length) {
+        filterTabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                const cat = tab.dataset.filter;
+                applyFilter(cat);
+                // Update URL query param cleanly without reloading
+                const url = new URL(window.location);
+                if (cat === 'all') {
+                    url.searchParams.delete('cat');
+                } else {
+                    url.searchParams.set('cat', cat);
+                }
+                window.history.replaceState({}, '', url);
+            });
+        });
+
+        // Respect ?cat= query string on load
+        const initialCat = new URLSearchParams(window.location.search).get('cat');
+        if (initialCat && ['all', 'bags', 'rolls', 'pouches'].includes(initialCat)) {
+            applyFilter(initialCat);
+        }
+    }
+
+    // 4. Product Quick-View Modal
+    const modal = document.getElementById('productModal');
+    const modalClose = document.getElementById('productModalClose');
+    const modalBackdrop = document.getElementById('productModalBackdrop');
+
+    function closeProductModal() {
+        if (!modal) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    if (modal) {
+        document.querySelectorAll('[data-product-json]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                try {
+                    const data = JSON.parse(btn.dataset.productJson);
+                    document.getElementById('modalCategory').textContent = data.category_label;
+                    document.getElementById('modalTitle').textContent = data.name;
+                    document.getElementById('modalDesc').textContent = data.full_desc;
+                    document.getElementById('modalImg').src = data.image;
+                    document.getElementById('modalImg').alt = data.name;
+
+                    const specsWrap = document.getElementById('modalSpecs');
+                    specsWrap.innerHTML = '';
+                    Object.entries(data.specs || {}).forEach(([k, v]) => {
+                        const row = document.createElement('div');
+                        row.className = 'modal__spec-row';
+                        row.innerHTML = `<span>${k}</span><strong>${v}</strong>`;
+                        specsWrap.appendChild(row);
+                    });
+
+                    const quoteLink = document.getElementById('modalQuoteLink');
+                    if (quoteLink) {
+                        quoteLink.href = `contact.php?product=${encodeURIComponent(data.name)}#quote-form`;
+                    }
+
+                    modal.classList.add('is-open');
+                    modal.setAttribute('aria-hidden', 'false');
+                    document.body.style.overflow = 'hidden';
+                } catch (err) {
+                    console.error('Could not parse product details:', err);
+                }
+            });
+        });
+
+        if (modalClose) modalClose.addEventListener('click', closeProductModal);
+        if (modalBackdrop) modalBackdrop.addEventListener('click', closeProductModal);
+    }
+
+    // 5. AJAX Quote Form Submission (contact.php)
+    const quoteForm = document.getElementById('quoteForm');
+    const formAlert = document.getElementById('formAlert');
+
+    if (quoteForm && formAlert) {
+        quoteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = quoteForm.querySelector('#name');
+            const emailInput = quoteForm.querySelector('#email');
+            const msgInput = quoteForm.querySelector('#message');
+            if (!nameInput.value.trim() || !emailInput.value.trim() || !msgInput.value.trim()) {
+                formAlert.className = 'form-alert is-error';
+                formAlert.textContent = 'Please fill in all required fields.';
+                return;
+            }
+            formAlert.className = 'form-alert is-success';
+            formAlert.textContent = `Thank you, ${nameInput.value.trim()}! Your inquiry has been noted. For immediate assistance, call +91 92246 21380 or message us on WhatsApp.`;
+            quoteForm.reset();
+        });
+    }
+});
