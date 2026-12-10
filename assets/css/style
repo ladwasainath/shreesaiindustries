@@ -1,0 +1,1520 @@
+/* ==========================================================================
+   Shree Sai Industries — Apple-Inspired Design System
+   Clean SF Pro Typography, Frosted Glass Navigation, Bento Grids & Studio Stage
+   ========================================================================== */
+
+:root {
+    /* Packaging Industry + Apple-Clean Palette (Midnight Navy, Pearl Mist, Cobalt & Champagne Gold) */
+    --bg-white:      #FFFFFF;
+    --bg-gray:       #F3F6FA;
+    --bg-gray-alt:   #E4EAF2;
+    --bg-dark:       #071426;
+    --bg-dark-card:  #0D1F38;
+
+    --ink-primary:   #0F172A;
+    --ink-secondary: #475569;
+    --ink-muted:     #94A3B8;
+    --ink-light:     #F1F5F9;
+
+    --apple-blue:    #0066CC;
+    --apple-blue-hv: #0052A3;
+    --brand-gold:    #D4A23E;
+    --apple-green:   #16A34A;
+
+    --hairline:      rgba(15, 23, 42, 0.08);
+    --hairline-dark: rgba(255, 255, 255, 0.14);
+
+    /* Apple SF Pro Font Stack */
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+
+    /* Layout & Radii */
+    --container-max: 1120px;
+    --radius-sm:  12px;
+    --radius-md:  18px;
+    --radius-lg:  24px;
+    --radius-xl:  28px;
+    --radius-pill: 980px;
+
+    /* Apple Motion Curve */
+    --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+    --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 20px 48px rgba(0, 0, 0, 0.10);
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.47059;
+    letter-spacing: -0.022em;
+    color: var(--ink-primary);
+    background-color: var(--bg-white);
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: var(--font-sans);
+    color: var(--ink-primary);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+}
+
+/* Container & Sections */
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 22px;
+}
+
+.section {
+    padding: 96px 0;
+}
+
+.section--alt {
+    background-color: var(--bg-gray);
+}
+
+.section--dark {
+    background-color: var(--bg-dark);
+    color: var(--ink-light);
+}
+
+.section--dark h2,
+.section--dark h3,
+.section--dark h4 {
+    color: var(--bg-white);
+}
+
+.eyebrow {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--apple-blue);
+    margin-bottom: 10px;
+}
+
+.eyebrow--light {
+    color: #2997FF;
+}
+
+.eyebrow--gold {
+    color: #F5A623;
+}
+
+.section-header {
+    max-width: 720px;
+    margin-bottom: 52px;
+}
+
+.section-header h2 {
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    margin-bottom: 14px;
+}
+
+.section-header p {
+    font-size: 1.1875rem;
+    line-height: 1.42;
+    color: var(--ink-secondary);
+}
+
+.section-header--center {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Apple Pill Buttons & Chevron Links */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 12px 24px;
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.25s var(--ease);
+    white-space: nowrap;
+}
+
+.btn--xs {
+    padding: 6px 14px;
+    font-size: 0.8125rem;
+}
+
+.btn--sm {
+    padding: 8px 18px;
+    font-size: 0.875rem;
+}
+
+.btn--block {
+    width: 100%;
+}
+
+.btn--primary {
+    background-color: var(--apple-blue);
+    color: var(--bg-white);
+}
+
+.btn--primary:hover {
+    background-color: var(--apple-blue-hv);
+    transform: scale(1.015);
+}
+
+.btn--accent {
+    background-color: var(--bg-white);
+    color: var(--ink-primary);
+}
+
+.btn--accent:hover {
+    background-color: var(--bg-gray);
+}
+
+.btn--outline {
+    background-color: transparent;
+    border-color: var(--apple-blue);
+    color: var(--apple-blue);
+}
+
+.btn--outline:hover {
+    background-color: var(--apple-blue);
+    color: var(--bg-white);
+}
+
+.btn--outline-light {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.45);
+    color: var(--bg-white);
+}
+
+.btn--outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: var(--bg-white);
+}
+
+.apple-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--apple-blue);
+    transition: opacity 0.2s;
+}
+
+.apple-link:hover {
+    text-decoration: underline;
+}
+
+.apple-link--light {
+    color: #2997FF;
+}
+
+/* ==========================================================================
+   Frosted Glass Apple Header
+   ========================================================================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 54px;
+    background-color: rgba(255, 255, 255, 0.78);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--hairline);
+}
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    gap: 20px;
+}
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.brand-logo__name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+    white-space: nowrap;
+}
+
+.brand-logo--light .brand-logo__name {
+    color: var(--bg-white);
+}
+
+.main-nav__list {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.main-nav__link {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--ink-primary);
+    opacity: 0.82;
+    white-space: nowrap;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.main-nav__link:hover,
+.main-nav__link.is-active {
+    opacity: 1;
+    color: var(--apple-blue);
+    font-weight: 500;
+}
+
+.header__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mobile-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.mobile-toggle span {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--ink-primary);
+    border-radius: 2px;
+}
+
+/* Mobile Sheet */
+.mobile-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.mobile-drawer.is-open {
+    pointer-events: auto;
+    visibility: visible;
+}
+
+.mobile-drawer__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mobile-drawer.is-open .mobile-drawer__backdrop {
+    opacity: 1;
+}
+
+.mobile-drawer__panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(340px, 88vw);
+    height: 100%;
+    background: var(--bg-white);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.32s var(--ease);
+}
+
+.mobile-drawer.is-open .mobile-drawer__panel {
+    transform: translateX(0);
+}
+
+.mobile-drawer__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.mobile-drawer__close {
+    background: var(--bg-gray);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--ink-primary);
+    cursor: pointer;
+}
+
+.mobile-drawer__list {
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mobile-drawer__link {
+    display: block;
+    padding: 12px 14px;
+    font-weight: 600;
+    font-size: 1.15rem;
+    border-radius: var(--radius-sm);
+    color: var(--ink-primary);
+}
+
+.mobile-drawer__link.is-active {
+    background: var(--bg-gray);
+    color: var(--apple-blue);
+}
+
+.mobile-drawer__footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--hairline);
+}
+
+.mobile-drawer__contact {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Clean Architectural Split Hero (100% Clear, Uncropped & Above the Fold)
+   ========================================================================== */
+.apple-hero {
+    background: linear-gradient(180deg, #F3F6FA 0%, #FFFFFF 100%);
+    color: var(--ink-primary);
+    min-height: calc(100dvh - 54px);
+    display: flex;
+    align-items: center;
+    padding: clamp(28px, 4dvh, 52px) 0;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.hero-split {
+    display: grid;
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: clamp(28px, 4vw, 52px);
+    align-items: center;
+}
+
+.hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: #FFFFFF;
+    border: 1px solid rgba(7, 20, 38, 0.1);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #071426;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(7, 20, 38, 0.04);
+}
+
+.hero-pill__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brand-gold);
+}
+
+.apple-hero__title {
+    font-size: clamp(2.1rem, 4.1vw, 3.45rem);
+    font-weight: 700;
+    color: #071426;
+    letter-spacing: -0.04em;
+    line-height: 1.07;
+    margin-bottom: 16px;
+}
+
+.apple-hero__title span {
+    color: var(--apple-blue);
+}
+
+.apple-hero__sub {
+    font-size: clamp(1rem, 1.35vw, 1.15rem);
+    color: var(--ink-secondary);
+    max-width: 520px;
+    margin-bottom: 28px;
+    line-height: 1.5;
+}
+
+.hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding-top: 22px;
+    border-top: 1px solid var(--hairline);
+}
+
+.hero-metric strong {
+    display: block;
+    font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+    font-weight: 700;
+    color: #071426;
+    letter-spacing: -0.02em;
+}
+
+.hero-metric span {
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+}
+
+.hero-showcase {
+    background: #FFFFFF;
+    border: 1px solid rgba(7, 20, 38, 0.08);
+    border-radius: var(--radius-xl);
+    padding: 12px;
+    box-shadow: 0 24px 56px rgba(7, 20, 38, 0.08);
+    display: grid;
+    gap: 10px;
+}
+
+.hero-showcase__main {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #F5F5F7;
+    height: clamp(210px, 34dvh, 295px);
+}
+
+.hero-showcase__main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-showcase__main .hero-showcase__tag {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+}
+
+.hero-showcase__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.hero-showcase__sub {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #F5F5F7;
+    display: block;
+}
+
+.hero-showcase__sub img {
+    width: 100%;
+    height: clamp(120px, 20dvh, 180px);
+    object-fit: cover;
+    transition: transform 0.4s var(--ease);
+}
+
+.hero-showcase__sub:hover img {
+    transform: scale(1.04);
+}
+
+.hero-showcase__tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    background: rgba(7, 20, 38, 0.86);
+    backdrop-filter: blur(8px);
+    color: #FFFFFF;
+}
+
+.hero-showcase__sub .hero-showcase__tag {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+}
+
+/* ==========================================================================
+   Apple Bento Grid (Highlights & Specs)
+   ========================================================================== */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+}
+
+.bento-card {
+    background: var(--bg-gray);
+    border-radius: var(--radius-xl);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.bento-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-soft);
+}
+
+.bento-card--dark {
+    background: var(--bg-dark-card);
+    color: var(--bg-white);
+}
+
+.bento-card--dark h3,
+.bento-card--dark .bento-stat {
+    color: var(--bg-white);
+}
+
+.bento-card--dark p {
+    color: #CBD5E1;
+}
+
+.bento-card--span-7 { grid-column: span 7; }
+.bento-card--span-5 { grid-column: span 5; }
+.bento-card--span-4 { grid-column: span 4; }
+.bento-card--span-6 { grid-column: span 6; }
+
+.bento-stat {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #071426 0%, #0066CC 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bento-card--dark .bento-stat {
+    background: linear-gradient(135deg, #FFFFFF 0%, #D4A23E 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bento-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.bento-card p {
+    font-size: 1rem;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+}
+
+.bento-media {
+    margin-top: 24px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   Page Banner (Inner Pages)
+   ========================================================================== */
+.page-banner {
+    background-color: var(--bg-gray);
+    padding: 72px 0 64px;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+    letter-spacing: -0.035em;
+    margin-bottom: 14px;
+}
+
+.page-banner p {
+    font-size: 1.1875rem;
+    color: var(--ink-secondary);
+    max-width: 660px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   Split Sections & Image Cards
+   ========================================================================== */
+.split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+}
+
+.image-card {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--bg-gray);
+}
+
+.image-card img {
+    width: 100%;
+    object-fit: cover;
+}
+
+.checklist {
+    display: grid;
+    gap: 12px;
+    margin: 24px 0 32px;
+}
+
+.checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 1rem;
+    color: var(--ink-primary);
+}
+
+.checklist li::before {
+    content: "✓";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    border-radius: 50%;
+    background: rgba(0, 113, 227, 0.12);
+    color: var(--apple-blue);
+    font-weight: 700;
+    font-size: 0.78rem;
+}
+
+/* ==========================================================================
+   Spec Grid (Lamination Matrix)
+   ========================================================================== */
+.spec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.spec-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+}
+
+.section:not(.section--alt) .spec-card {
+    background: var(--bg-gray);
+}
+
+.spec-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-soft);
+}
+
+.spec-card__ply {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--apple-blue);
+    background: rgba(0, 113, 227, 0.1);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 12px;
+}
+
+.spec-card__code {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-bottom: 8px;
+}
+
+.spec-card__use {
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+}
+
+/* ==========================================================================
+   iOS Segmented Control & Apple Product Store Grid
+   ========================================================================== */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.filter-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    background: var(--bg-gray-alt);
+    padding: 4px;
+    border-radius: var(--radius-pill);
+}
+
+.filter-tab {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 8px 20px;
+    border-radius: var(--radius-pill);
+    border: none;
+    background: transparent;
+    color: var(--ink-primary);
+    cursor: pointer;
+    transition: all 0.2s var(--ease);
+}
+
+.filter-tab.is-active {
+    background: var(--bg-white);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    font-weight: 600;
+}
+
+.filter-count {
+    font-size: 0.875rem;
+    color: var(--ink-secondary);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.product-card {
+    background: var(--bg-gray);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease);
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.product-card.is-hidden {
+    display: none;
+}
+
+.product-card__media {
+    position: relative;
+    background: var(--bg-gray);
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+}
+
+.product-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease);
+}
+
+.product-card:hover .product-card__media img {
+    transform: scale(1.03);
+}
+
+.product-card__cat {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    color: var(--ink-primary);
+}
+
+.product-card__body {
+    padding: 24px 26px 26px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-card__title {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+}
+
+.product-card__desc {
+    font-size: 0.9375rem;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.product-card__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.text-link {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    color: var(--apple-blue);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Industries & Certifications
+   ========================================================================== */
+.industries-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.industry-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.section:not(.section--alt) .industry-card {
+    background: var(--bg-gray);
+}
+
+.industry-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+}
+
+.industry-card__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(0, 113, 227, 0.1);
+    color: var(--apple-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.industry-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+.industry-card p {
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+}
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.cert-card {
+    background: var(--bg-dark-card);
+    border: 1px solid var(--hairline-dark);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+}
+
+.cert-card__badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #2997FF;
+    margin-bottom: 12px;
+}
+
+.cert-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+}
+
+.cert-card p {
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    line-height: 1.48;
+}
+
+/* ==========================================================================
+   Contact & Quote Form (Apple Store / iOS Card Style)
+   ========================================================================== */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: 36px;
+    align-items: start;
+}
+
+.contact-info-card {
+    background: var(--bg-dark-card);
+    color: var(--bg-white);
+    border-radius: var(--radius-xl);
+    padding: 36px;
+}
+
+.contact-info-card h2 {
+    color: var(--bg-white);
+    font-size: 1.65rem;
+    margin-bottom: 10px;
+}
+
+.contact-info-card > p {
+    color: var(--ink-muted);
+    margin-bottom: 28px;
+    font-size: 0.96rem;
+}
+
+.contact-item {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.contact-item__icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(41, 151, 255, 0.14);
+    color: #2997FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-item__label {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    display: block;
+    margin-bottom: 2px;
+}
+
+.contact-item__val {
+    font-size: 0.95rem;
+    color: var(--bg-white);
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.form-card {
+    background: var(--bg-gray);
+    border-radius: var(--radius-xl);
+    padding: 36px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--ink-primary);
+    margin-bottom: 6px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 13px 15px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--ink-primary);
+    background: var(--bg-white);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--apple-blue);
+    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15);
+}
+
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-alert {
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 20px;
+    font-size: 0.92rem;
+    display: none;
+}
+
+.form-alert.is-success {
+    display: block;
+    background: #E8F8ED;
+    color: #136F32;
+}
+
+.form-alert.is-error {
+    display: block;
+    background: #FEECEE;
+    color: #A61B2B;
+}
+
+.honeypot {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+}
+
+/* ==========================================================================
+   macOS / iOS Sheet Modal
+   ========================================================================== */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.modal.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.modal__dialog {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 780px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #FFFFFF !important;
+    isolation: isolate;
+    border-radius: var(--radius-xl);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.35);
+    padding: 36px;
+}
+
+.modal__close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bg-gray);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--ink-primary);
+}
+
+.modal__grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.modal__image {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg-gray);
+}
+
+.modal__specs {
+    margin: 18px 0;
+    background: var(--bg-gray);
+    border-radius: var(--radius-sm);
+    padding: 6px 16px;
+}
+
+.modal__spec-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 0.875rem;
+}
+
+.modal__spec-row:last-child {
+    border-bottom: none;
+}
+
+.modal__spec-row span:first-child {
+    color: var(--ink-secondary);
+}
+
+.modal__spec-row strong {
+    color: var(--ink-primary);
+    text-align: right;
+}
+
+/* ==========================================================================
+   Pre-Footer CTA & Apple Minimalist Footer
+   ========================================================================== */
+.cta-band {
+    background: linear-gradient(135deg, #071426 0%, #0F2B4E 100%);
+    color: var(--bg-white);
+    padding: 84px 0;
+    text-align: center;
+}
+
+.cta-band__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.cta-band__copy {
+    max-width: 660px;
+}
+
+.cta-band__copy h2 {
+    color: var(--bg-white);
+    font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+    margin-bottom: 12px;
+}
+
+.cta-band__copy p {
+    color: var(--ink-muted);
+    font-size: 1.1rem;
+}
+
+.cta-band__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+.site-footer {
+    background-color: var(--bg-gray);
+    color: var(--ink-secondary);
+    padding: 56px 0 32px;
+    font-size: 0.8125rem;
+    border-top: 1px solid var(--hairline);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.8fr 1fr 1.2fr;
+    gap: 36px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.footer-desc {
+    margin: 14px 0 18px;
+    line-height: 1.55;
+}
+
+.footer-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.footer-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-white);
+    color: var(--ink-primary);
+}
+
+.footer-heading {
+    color: var(--ink-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.footer-links {
+    display: grid;
+    gap: 9px;
+}
+
+.footer-links a:hover {
+    color: var(--ink-primary);
+    text-decoration: underline;
+}
+
+.footer-address {
+    font-style: normal;
+    line-height: 1.55;
+    margin-bottom: 12px;
+}
+
+.footer-contact-list {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 10px;
+}
+
+.footer-contact-list a {
+    color: var(--ink-primary);
+    font-weight: 500;
+}
+
+.footer-gst span {
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+.footer-bottom {
+    padding-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--ink-muted);
+}
+
+/* WhatsApp Floating Pill */
+.whatsapp-fab {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #071426;
+    color: #FFFFFF;
+    padding: 11px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    font-size: 0.875rem;
+    box-shadow: 0 10px 28px rgba(7, 20, 38, 0.28);
+    transition: transform 0.25s var(--ease);
+}
+
+.whatsapp-fab svg {
+    color: var(--apple-green);
+}
+
+.whatsapp-fab:hover {
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Laptop, Tablet, Mobile)
+   ========================================================================== */
+@media (max-width: 960px) {
+    .main-nav {
+        display: none;
+    }
+
+    .mobile-toggle {
+        display: flex;
+    }
+
+    .bento-card--span-7,
+    .bento-card--span-5,
+    .bento-card--span-4,
+    .bento-card--span-6 {
+        grid-column: span 12;
+    }
+
+    .hero-split,
+    .split-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .products-grid,
+    .industries-grid,
+    .cert-grid,
+    .spec-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 680px) {
+    .apple-hero {
+        min-height: auto;
+        padding: 20px 0 28px;
+    }
+
+    .hero-split {
+        gap: 20px;
+    }
+
+    .hero-pill {
+        margin-bottom: 12px;
+        font-size: 0.75rem;
+    }
+
+    .apple-hero__title {
+        font-size: 1.95rem;
+        margin-bottom: 10px;
+    }
+
+    .apple-hero__sub {
+        font-size: 0.94rem;
+        margin-bottom: 16px;
+    }
+
+    .hero-metrics {
+        gap: 10px;
+        padding-top: 14px;
+    }
+
+    .hero-metric strong {
+        font-size: 0.95rem;
+        white-space: nowrap;
+    }
+
+    .hero-showcase__main img {
+        height: 150px;
+    }
+
+    .hero-showcase__sub img {
+        height: 105px;
+    }
+
+    .section {
+        padding: 64px 0;
+    }
+
+    .products-grid,
+    .industries-grid,
+    .cert-grid,
+    .spec-grid,
+    .modal__grid,
+    .form-row,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bento-card,
+    .form-card,
+    .contact-info-card {
+        padding: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .hide-xs {
+        display: none;
+    }
+
+    .whatsapp-fab__label {
+        display: none;
+    }
+
+    .whatsapp-fab {
+        padding: 13px;
+    }
+}
